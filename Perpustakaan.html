@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Perpustakaan Digital Komprehensif</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg: #111827;
+        --card: #1560f7;
+        --muted: #ebebee;
+        --text: #125aeb;
+        --primary: #22c55e;
+        --primary-700: #16a34a;
+        --accent: #60a5fa;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --info: #2563eb;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+      .mt-3 {
+        margin-top: 12px;
+      }
+      .mb-3 {
+        margin-bottom: 12px;
+      }
+      .logo-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background: radial-gradient(1200px 800px at 80% -10%, rgba(96, 165, 250, 0.15), transparent), var(--bg);
+        color: var(--accent);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        -webkit-backdrop-filter: saturate(180%) blur(10px);
+        backdrop-filter: saturate(180%) blur(10px);
+        background: linear-gradient(180deg, rgba(17, 24, 39, 0.9), rgba(17, 24, 39, 0.7));
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .bar {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 20px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+      .mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: conic-gradient(from 210deg at 50% 50%, #22c55e, #60a5fa, #eab308, #22c55e 360deg);
+        box-shadow: var(--danger);
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-left: auto;
+      }
+      .tab {
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 8px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 200ms ease, background 200ms ease, border 200ms ease;
+        overflow: hidden;
+      }
+      .tab:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .tab:active {
+        transform: scale(0.98);
+      }
+      .tab.active {
+        border-color: rgba(96, 165, 250, 0.6);
+        box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.4);
+      }
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        transform: scale(0);
+        animation: ripple 600ms linear;
+        background: rgba(255, 255, 255, 0.35);
+      }
+      @keyframes ripple {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 24px auto;
+        padding: 0 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 16px;
+      }
+      .card {
+        background: linear-gradient(180deg, rgba(17, 24, 39, 0.8), rgba(17, 24, 39, 0.6));
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 16px;
+      }
+      .card h3 {
+        margin: 0 0 8px 0;
+        font-size: 18px;
+      }
+      /* Utility grid span classes to avoid inline styles */
+      .span-12 {
+        grid-column: span 12;
+      }
+      .span-7 {
+        grid-column: span 7;
+      }
+      .span-6 {
+        grid-column: span 6;
+      }
+      .span-5 {
+        grid-column: span 5;
+      }
+      .span-4 {
+        grid-column: span 4;
+      }
+
+      /* Small label and select utilities */
+      .small-label {
+        font-size: 12px;
+      }
+      .full-select {
+        width: 100%;
+        padding: 10px 12px;
+      }
+      .small-select {
+        width: auto;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+
+      /* Layout helpers */
+      .flex-row {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .flex-1 {
+        flex: 1;
+      }
+      .min-200 {
+        min-width: 200px;
+      }
+      .min-180 {
+        min-width: 180px;
+      }
+
+      /* Stat number */
+      .stat-value {
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .stat-overdue {
+        color: #fecaca;
+      }
+
+      /* Empty state */
+      .empty-state {
+        grid-column: span 12;
+        text-align: center;
+        padding: 40px;
+        color: #60a5fa;
+      }
+
+      .divider {
+        border-top: 1px dashed rgba(255, 255, 255, 0.1);
+        margin: 12px 0;
+      }
+
+      .section {
+        display: none;
+        animation: fade 320ms ease;
+      }
+      .section.active {
+        display: block;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        outline: none;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--muted);
+      }
+      label {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        padding: 10px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        color: #0b1020;
+        font-weight: 600;
+        background: linear-gradient(180deg, var(--primary), var(--primary-700));
+        box-shadow: 0 8px 16px rgba(34, 197, 94, 0.28);
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 20px rgba(34, 197, 94, 0.35);
+      }
+      .btn.flat {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        box-shadow: none;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .btn.danger {
+        background: linear-gradient(180deg, var(--danger), #b91c1c);
+        box-shadow: 0 8px 16px rgba(239, 68, 68, 0.28);
+      }
+      .btn.info {
+        background: linear-gradient(180deg, #60a5fa, var(--info));
+        box-shadow: 0 8px 16px rgba(96, 165, 250, 0.28);
+      }
+
+      .books {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 16px;
+      }
+      .book {
+        background: rgba(2, 6, 23, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 200ms ease, border 200ms ease, box-shadow 200ms ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .book:hover {
+        transform: translateY(-6px);
+        border-color: rgba(96, 165, 250, 0.4);
+        box-shadow: 0 12px 24px rgba(96, 165, 250, 0.15);
+      }
+      .book-cover {
+        width: 100%;
+        height: 140px;
+        background: linear-gradient(135deg, rgba(96, 165, 250, 0.2), rgba(34, 197, 94, 0.2));
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: rgba(96, 165, 250, 0.5);
+        flex-shrink: 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .book-cover::before {
+        content: '📚';
+        font-size: 48px;
+        opacity: 0.6;
+        z-index: 1;
+      }
+      .book-cover.has-image::before {
+        display: none;
+      }
+      .book-cover-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 2;
+      }
+      .book-content {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex-grow: 1;
+      }
+      .book-title {
+        font-weight: 700;
+        font-size: 13px;
+        line-height: 1.4;
+        color: #60a5fa;
+        word-break: break-word;
+      }
+      .book-author {
+        font-size: 11px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .book-info {
+        font-size: 11px;
+        color: rgba(235, 235, 238, 0.7);
+        margin: 4px 0 0 0;
+      }
+      .book-stock {
+        font-size: 10px;
+        color: rgba(235, 235, 238, 0.6);
+        margin: 2px 0;
+      }
+      .book-actions {
+        display: flex;
+        gap: 6px;
+        margin-top: auto;
+      }
+      .book-actions .btn {
+        flex: 1;
+        padding: 6px 8px;
+        font-size: 11px;
+        min-height: 28px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .badge.ok {
+        background: rgba(34, 197, 94, 0.15);
+        color: #86efac;
+        border-color: rgba(34, 197, 94, 0.35);
+      }
+      .badge.out {
+        background: rgba(239, 68, 68, 0.15);
+        color: #fecaca;
+        border-color: rgba(239, 68, 68, 0.35);
+      }
+
+      .toast {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        min-width: 280px;
+        max-width: 360px;
+        background: rgba(17, 24, 39, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text);
+        padding: 12px 14px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        display: none;
+        z-index: 9999;
+        animation: slideIn 260ms ease;
+      }
+      @keyframes slideIn {
+        from {
+          transform: translateX(80%);
+          opacity: 0;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+
+      .stat {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .stat .item {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 12px;
+        text-align: center;
+      }
+
+      .barChart {
+        display: flex;
+        gap: 6px;
+        align-items: flex-end;
+        height: 120px;
+        padding: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 10px;
+      }
+      .barChart .bar {
+        width: 22px;
+        background: linear-gradient(180deg, #60a5fa, var(--info));
+        border-radius: 6px;
+      }
+
+      .flex {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .pill {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 6px 10px;
+        border-radius: 999px;
+      }
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .chatbox {
+        height: 240px;
+        overflow-y: auto;
+        background: rgba(2, 6, 23, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 10px;
+      }
+      .msg {
+        margin: 12px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .msg.me-msg {
+        align-items: flex-end;
+      }
+      .msg.bot-msg {
+        align-items: flex-start;
+      }
+      .msg-sender {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        padding: 0 10px;
+      }
+      .msg.me-msg .msg-sender {
+        color: #bfdbfe;
+      }
+      .msg.bot-msg .msg-sender {
+        color: #86efac;
+      }
+      .msg .me {
+        background: rgba(96, 165, 250, 0.15);
+        border: 1px solid rgba(96, 165, 250, 0.3);
+        color: #bfdbfe;
+      }
+      .msg .bot {
+        background: rgba(34, 197, 94, 0.15);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        color: #86efac;
+      }
+      .bubble {
+        padding: 8px 10px;
+        border-radius: 10px;
+        max-width: 75%;
+      }
+      footer {
+        margin-top: 24px;
+        padding: 20px;
+        text-align: center;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="logo">
+          <img src="Markominfo Unindra.svg" alt="Logo Perpustakaan" class="logo-img" />
+          <div>Perpustakaan Unidra</div>
+        </div>
+
+        <nav id="nav">
+          <button class="tab active" data-target="opac">Katalog</button>
+          <button class="tab" data-target="loan">Peminjaman</button>
+          <button class="tab" data-target="member">Keanggotaan</button>
+          <button class="tab" data-target="inventory">Inventaris</button>
+          <button class="tab" data-target="eres">E-Resources</button>
+          <button class="tab" data-target="news">Berita & Event</button>
+          <button class="tab" data-target="forms">Formulir</button>
+          <button class="tab" data-target="stats">Statistik</button>
+          <button class="tab" data-target="ask">Tanya Pustakawan</button>
+          <button class="tab" data-target="info">Info</button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- KATALOG / OPAC -->
+      <section id="opac" class="section active">
+        <div class="grid">
+          <div class="card span-12">
+            <h3>Katalog Online (OPAC)</h3>
+            <div class="row">
+              <div>
+                <label>Cari judul/penulis/kategori</label>
+                <input id="search" placeholder="Masukkan kata kunci..." />
+              </div>
+              <div class="row">
+                <div>
+                  <label>Kategori</label>
+                  <div>
+                    <select id="filterCat" title="Filter Kategori">
+                      <option value="">Semua</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label>Ketersediaan</label>
+                    <select id="filterAvail" title="Filter Ketersediaan">
+                      <option value="">Semua</option>
+                      <option value="available">Tersedia</option>
+                      <option value="out">Dipinjam</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="books" id="bookList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PEMINJAMAN -->
+      <section id="loan" class="section">
+        <div class="grid">
+          <div class="card span-6">
+            <h3>Peminjaman Buku</h3>
+            <div class="small">Pilih buku dari katalog atau masukkan ID buku.</div>
+            <div class="row">
+              <div><label>ID Buku</label><input id="loanBookId" placeholder="Contoh: BK-0001" /></div>
+              <div><label>ID Anggota</label><input id="loanMemberId" placeholder="Contoh: M-1001" /></div>
+            </div>
+            <div class="flex">
+              <button class="btn" id="btnBorrow">Pinjam</button>
+              <button class="btn info" id="btnReserve">Reservasi</button>
+            </div>
+          </div>
+          <div class="card span-6">
+            <h3>Pengembalian/Renew</h3>
+            <div class="row">
+              <div><label>ID Buku</label><input id="returnBookId" placeholder="BK-0001" /></div>
+              <div><label>ID Anggota</label><input id="returnMemberId" placeholder="M-1001" /></div>
+            </div>
+            <div class="flex">
+              <button class="btn" id="btnReturn">Kembalikan</button>
+              <button class="btn flat" id="btnRenew">Perpanjang</button>
+            </div>
+            <div class="divider"></div>
+            <div class="pill"><strong>Denda:</strong> <span id="finePreview">Rp 0</span></div>
+          </div>
+          <div class="card span-12">
+            <h3>Status Peminjaman Anggota</h3>
+            <div id="memberLoans"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KEANGGOTAAN (ANGGOTA & PUSTAKAWAN) -->
+      <section id="member" class="section">
+        <div class="grid">
+          <div class="card span-6">
+            <h3>Login Anggota</h3>
+            <div class="row">
+              <div><label>ID Anggota</label><input id="loginId" placeholder="M-1001" /></div>
+              <div><label>Kata Sandi</label><input id="loginPass" type="password" placeholder="••••••" /></div>
+            </div>
+            <div class="flex">
+              <button class="btn" id="btnLogin">Login</button>
+              <button class="btn flat" id="btnLogout">Logout</button>
+            </div>
+            <div class="divider"></div>
+            <div class="pill"><strong>Status:</strong> <span id="loginStatus">Belum login</span></div>
+          </div>
+
+          <div class="card span-6">
+            <h3>Registrasi Anggota</h3>
+            <div class="row">
+              <div><label>Nama</label><input id="regName" placeholder="Nama lengkap" /></div>
+              <div><label>Email</label><input id="regEmail" placeholder="email@contoh.com" /></div>
+              <div><label>Kata Sandi</label><input id="regPass" type="password" placeholder="Minimal 6 karakter" /></div>
+              <div><label>NIM/NIS (opsional)</label><input id="regAcademicId" placeholder="Integrasi akademik simulasi" /></div>
+            </div>
+            <div class="flex"><button class="btn" id="btnRegister">Daftar</button></div>
+          </div>
+
+          <div class="card span-12">
+            <h3>Login Pustakawan / Admin</h3>
+            <div class="row">
+              <div><label>Username</label><input id="admUser" placeholder="admin" /></div>
+              <div><label>Kata Sandi</label><input id="admPass" type="password" placeholder="admin123" /></div>
+            </div>
+            <div class="flex">
+              <button class="btn info" id="btnAdmLogin">Login Admin</button>
+              <button class="btn flat" id="btnAdmLogout">Logout Admin</button>
+              <div class="pill"><strong>Akses Inventaris:</strong> <span id="adminAccess">Tertutup</span></div>
+            </div>
+          </div>
+
+          <div class="card span-12">
+            <h3>Profil & Riwayat</h3>
+            <div class="row">
+              <div>
+                <div class="pill"><strong>Anggota:</strong> <span id="profileName">-</span></div>
+                <div class="pill"><strong>ID:</strong> <span id="profileId">-</span></div>
+                <div class="pill"><strong>Denda aktif:</strong> <span id="profileFine">Rp 0</span></div>
+              </div>
+              <div>
+                <label>Riwayat Peminjaman</label>
+                <div id="historyList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INVENTARIS PUSTAKAWAN -->
+      <section id="inventory" class="section">
+        <div class="grid">
+          <div class="card span-5">
+            <h3>Tambah Koleksi</h3>
+            <div class="row">
+              <div><label>Judul</label><input id="invTitle" /></div>
+              <div><label>Penulis</label><input id="invAuthor" /></div>
+              <div><label>Kategori</label><input id="invCat" placeholder="Mis: Teknologi" /></div>
+              <div><label>Jumlah</label><input id="invQty" type="number" min="1" value="1" /></div>
+            </div>
+            <div class="flex"><button class="btn" id="btnAddBook">Tambah</button></div>
+            <div class="small">Notifikasi popup muncul saat menambah/mengurangi koleksi.</div>
+          </div>
+          <div class="card span-7">
+            <h3>Daftar Koleksi</h3>
+            <div id="invList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- E-RESOURCES -->
+      <section id="eres" class="section">
+        <div class="grid">
+          <div class="card span-12">
+            <h3>Digital Library & E-Resources</h3>
+            <div class="flex-row">
+              <div class="flex-1 min-200">
+                <label class="small-label">Cari sumber daya...</label>
+                <input id="eresSearch" placeholder="Judul, kategori, atau provider..." />
+              </div>
+              <div class="flex-1 min-180">
+                <label class="small-label">Filter Tipe</label>
+                <select id="eresFilter" class="full-select">
+                  <option value="">Semua Tipe</option>
+                  <option value="Jurnal">📰 Jurnal</option>
+                  <option value="E-Book">📖 E-Book</option>
+                  <option value="Database">🗂️ Database</option>
+                  <option value="Majalah">🔬 Majalah</option>
+                  <option value="Video">▶️ Video</option>
+                  <option value="Podcast">🎙️ Podcast</option>
+                </select>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="books" id="eresList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BERITA & EVENT -->
+      <section id="news" class="section">
+        <div class="grid">
+          <div class="card span-7">
+            <h3>Berita & Pengumuman</h3>
+            <div id="newsList"></div>
+          </div>
+          <div class="card span-5">
+            <h3>Event & Workshop</h3>
+            <div id="eventList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMULIR ONLINE -->
+      <section id="forms" class="section">
+        <div class="grid">
+          <div class="card span-4">
+            <h3>Permintaan Buku</h3>
+            <div class="row">
+              <div><label>Judul diinginkan</label><input id="reqTitle" /></div>
+              <div><label>Alasan/keperluan</label><textarea id="reqReason" rows="3"></textarea></div>
+            </div>
+            <button class="btn" id="btnReq">Kirim Permintaan</button>
+          </div>
+          <div class="card span-4">
+            <h3>Saran Koleksi</h3>
+            <div class="row">
+              <div><label>Saran</label><textarea id="sugText" rows="3"></textarea></div>
+            </div>
+            <button class="btn" id="btnSug">Kirim Saran</button>
+          </div>
+          <div class="card span-4">
+            <h3>Perpanjangan Masa Pinjam</h3>
+            <div class="row">
+              <div><label>ID Buku</label><input id="extBookId" /></div>
+              <div><label>ID Anggota</label><input id="extMemberId" /></div>
+            </div>
+            <button class="btn flat" id="btnExt">Ajukan Perpanjangan</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATISTIK -->
+      <section id="stats" class="section">
+        <div class="grid">
+          <div class="card span-12">
+            <h3>Statistik Ringkas</h3>
+            <div class="stat">
+              <div class="item">
+                <div>Total Buku</div>
+                <div id="statBooks" class="stat-value">0</div>
+              </div>
+              <div class="item">
+                <div>Tersedia</div>
+                <div id="statAvailableBooks" class="stat-value">0</div>
+              </div>
+              <div class="item">
+                <div>Dipinjam</div>
+                <div id="statLoans" class="stat-value">0</div>
+              </div>
+              <div class="item">
+                <div>Overdue</div>
+                <div id="statOverdue" class="stat-value stat-overdue">0</div>
+              </div>
+            </div>
+            <div class="stat mt-3">
+              <div class="item">
+                <div>Anggota Aktif</div>
+                <div id="statMembers" class="stat-value">0</div>
+              </div>
+              <div class="item">
+                <div>Reservasi</div>
+                <div id="statReservations" class="stat-value">0</div>
+              </div>
+              <div class="item">
+                <div>Denda Aktif</div>
+                <div id="statActiveFines" class="stat-value">0</div>
+              </div>
+              <div class="item">
+                <div>Total Denda</div>
+                <div id="statFines" class="stat-value">Rp 0</div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="mb-3">
+              <label class="small-label">Tipe Grafik:</label>
+              <select id="chartType" class="small-select">
+                <option value="category">Kategori Buku</option>
+                <option value="status">Status Buku (Tersedia/Penuh)</option>
+                <option value="loan-activity">Aktivitas Peminjam Top</option>
+              </select>
+            </div>
+            <div class="barChart" id="barChart"></div>
+            <div class="small">Grafik menampilkan analisis berdasarkan tipe yang dipilih. Daftar menghitung ulang secara real-time dari semua peminjaman dan reservasi.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TANYA PUSTAKAWAN -->
+      <section id="ask" class="section">
+        <div class="grid">
+          <div class="card span-7">
+            <h3>Chat Tanya Pustakawan</h3>
+            <div class="chatbox" id="chatbox"></div>
+            <div class="flex">
+              <input id="chatInput" placeholder="Tulis pertanyaan..." />
+              <button class="btn info" id="btnChat">Kirim</button>
+            </div>
+            <div class="small">Balasan otomatis untuk demo. Untuk produksi, integrasikan ke sistem chat pustakawan.</div>
+          </div>
+          <div class="card span-5">
+            <h3>FAQ Singkat</h3>
+            <ul>
+              <li>Jam buka: Senin–Jumat 08:00–17:00</li>
+              <li>Masa pinjam: 7–14 hari (bisa perpanjang jika tidak ada reservasi)</li>
+              <li>Denda keterlambatan: Rp 1.000/hari</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- INFO -->
+      <section id="info" class="section">
+        <div class="grid">
+          <div class="card span-12">
+            <h3>Informasi Perpustakaan</h3>
+            <p>Perpustakaan Unindra Online Adalah Website Demo Yang Dibuat Oleh Daffa Akmal Praditya(202343500597) Untuk Tugas Pemrograman Web Dasar.</p>
+            <p class="small">Data demo disimpan di localStorage browser.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>© 2025 Perpustakaan Unindra • DAFFA AKMAL PRADITYA 202343500597</footer>
+    </div>
+
+    <!-- TOAST / POPUP -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+      // ====== UTIL ======
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      let toastTimeout;
+      const toast = (msg) => {
+        const t = $('#toast');
+        clearTimeout(toastTimeout);
+
+        // Remove animation class to reset it
+        t.style.animation = 'none';
+
+        // Force reflow to restart animation
+        void t.offsetWidth;
+
+        t.textContent = msg;
+        t.style.display = 'block';
+        t.style.animation = 'slideIn 260ms ease';
+
+        toastTimeout = setTimeout(() => {
+          t.style.display = 'none';
+        }, 3000);
+      };
+      const currency = (n) => 'Rp ' + (n || 0).toLocaleString('id-ID');
+
+      // Ripple on tab click + section switch
+      const nav = $('#nav');
+      nav.addEventListener('click', (e) => {
+        if (!e.target.classList.contains('tab')) return;
+        const btn = e.target;
+        const rect = btn.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        ripple.className = 'ripple';
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+        // switch section
+        $$('.tab').forEach((t) => t.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.target;
+        $$('.section').forEach((s) => s.classList.remove('active'));
+        $('#' + target).classList.add('active');
+        // protect inventory tab if not admin
+        if (target === 'inventory' && !session.isAdmin) {
+          toast('Akses Inventaris hanya untuk pustakawan. Silakan login admin.');
+          // revert to member
+          document.querySelector('[data-target="member"]').classList.add('active');
+          $('#member').classList.add('active');
+        }
+      });
+
+      // ====== STORAGE ======
+      const store = {
+        load(key, def) {
+          try {
+            return JSON.parse(localStorage.getItem(key)) ?? def;
+          } catch {
+            return def;
+          }
+        },
+        save(key, val) {
+          localStorage.setItem(key, JSON.stringify(val));
+        },
+      };
+
+      // ====== SEED DATA ======
+      const seedBooks = [
+        { id: 'BK-0001', title: 'Belajar HTML Modern', author: 'Andi Pratama', cat: 'Teknologi', qty: 3, loaned: 0, cover: '' },
+        { id: 'BK-0002', title: 'CSS untuk UI/UX', author: 'Budi Santoso', cat: 'Teknologi', qty: 2, loaned: 1, cover: '' },
+        { id: 'BK-0003', title: 'JavaScript Dasar', author: 'Citra Lestari', cat: 'Teknologi', qty: 4, loaned: 2, cover: '' },
+        { id: 'BK-0004', title: 'Pengantar Data Sains', author: 'Dewi Anjani', cat: 'Sains', qty: 3, loaned: 0, cover: '' },
+        { id: 'BK-0005', title: 'Psikologi Belajar', author: 'Eka W.', cat: 'Sosial', qty: 2, loaned: 0, cover: '' },
+        { id: 'BK-0006', title: 'Sejarah Nusantara', author: 'Fajar R.', cat: 'Sejarah', qty: 5, loaned: 3, cover: '' },
+        { id: 'BK-0007', title: 'Manajemen Proyek', author: 'Gita M.', cat: 'Bisnis', qty: 2, loaned: 0, cover: '' },
+        { id: 'BK-0008', title: 'Literasi Informasi', author: 'Hana S.', cat: 'Pendidikan', qty: 3, loaned: 1, cover: '' },
+      ];
+      const seedMembers = [
+        { id: 'M-1001', name: 'Daffa Akmal', email: 'daffa@example.com', pass: '123456', fine: 0, history: [] },
+        { id: 'M-1002', name: 'Praditya', email: 'Akmal@gmail.com', pass: '123456', fine: 0, history: [] },
+      ];
+      const seedAdmins = [{ user: 'admin', pass: 'admin123', name: 'Pustakawan Utama' }];
+      const seedEres = [
+        { id: 'ER-0001', title: 'Jurnal Teknologi Informasi', type: 'Jurnal', category: 'Teknologi', provider: 'DOAJ', desc: 'Jurnal peer-reviewed terkemuka dalam bidang teknologi informasi dan inovasi digital.', icon: '📰', link: '#' },
+        { id: 'ER-0002', title: 'E-Book UI Design', type: 'E-Book', category: 'Desain', provider: 'OpenLib', desc: 'Koleksi e-book profesional tentang prinsip dan praktik desain user interface modern.', icon: '📖', link: '#' },
+        { id: 'ER-0003', title: 'Database Penelitian', type: 'Database', category: 'Akademik', provider: 'Sinta Demo', desc: 'Akses komprehensif ke database penelitian akademik, tesis, dan disertasi terbaru.', icon: '🗂️', link: '#' },
+        { id: 'ER-0004', title: 'Majalah Sains Populer', type: 'Majalah', category: 'Sains', provider: 'ArXiv Demo', desc: 'Majalah ilmiah populer dengan artikel-artikel terkurasi dari peneliti terkemuka dunia.', icon: '🔬', link: '#' },
+        {
+          id: 'ER-0005',
+          title: 'Video Tutorial Pemrograman',
+          type: 'Video',
+          category: 'Teknologi',
+          provider: 'YouTube EDU',
+          desc: 'Koleksi video pembelajaran interaktif untuk berbagai bahasa pemrograman dan framework.',
+          icon: '▶️',
+          link: '#',
+        },
+        {
+          id: 'ER-0006',
+          title: 'Podcast Pendidikan',
+          type: 'Podcast',
+          category: 'Pendidikan',
+          provider: 'Spotify Podcasts',
+          desc: 'Episode mingguan diskusi mendalam dengan expert di berbagai bidang studi dan profesi.',
+          icon: '🎙️',
+          link: '#',
+        },
+      ];
+      const seedNews = [
+        { title: 'Pengadaan 100 Judul Baru', date: '2025-11-20', text: 'Perpustakaan menambah koleksi teknologi dan bisnis.' },
+        { title: 'Maintenance Sistem OPAC', date: '2025-12-01', text: 'Sistem akan offline pukul 22:00–00:00 WIB.' },
+      ];
+      const seedEvents = [
+        { title: 'Workshop Literasi Informasi', date: '2025-12-15', time: '13:00', place: 'Ruang 2', text: 'Belajar teknik pencarian sumber akademik.' },
+        { title: 'Bedah Buku JavaScript', date: '2025-12-22', time: '10:00', place: 'Aula', text: 'Diskusi dengan penulis.' },
+      ];
+
+      let books = store.load('books', seedBooks);
+      let members = store.load('members', seedMembers);
+      let admins = store.load('admins', seedAdmins);
+      let eres = store.load('eres', seedEres);
+      let news = store.load('news', seedNews);
+      let events = store.load('events', seedEvents);
+      let reservations = store.load('reservations', []);
+      let session = store.load('session', { memberId: null, isAdmin: false, adminUser: null });
+
+      // ====== OPAC ======
+      const bookList = $('#bookList');
+      const filterCat = $('#filterCat');
+      const filterAvail = $('#filterAvail');
+      const search = $('#search');
+
+      function refreshCategories() {
+        const cats = Array.from(new Set(books.map((b) => b.cat))).sort();
+        filterCat.innerHTML = '<option value="">Semua</option>' + cats.map((c) => `<option>${c}</option>`).join('');
+      }
+      function availability(b) {
+        return b.qty - b.loaned > 0;
+      }
+      function renderBooks() {
+        const q = (search.value || '').toLowerCase();
+        const cat = filterCat.value;
+        const avail = filterAvail.value;
+        const filtered = books.filter((b) => {
+          const inText = [b.title, b.author, b.cat, b.id].join(' ').toLowerCase().includes(q);
+          const inCat = !cat || b.cat === cat;
+          const inAvail = !avail || (avail === 'available' ? availability(b) : !availability(b));
+          return inText && inCat && inAvail;
+        });
+        bookList.innerHTML =
+          filtered
+            .map((b) => {
+              const badge = availability(b) ? '<span class="badge ok">Tersedia</span>' : '<span class="badge out">Dipinjam</span>';
+              const coverClass = b.cover ? 'has-image' : '';
+              const coverImage = b.cover ? `<img src="${b.cover}" alt="${b.title}" class="book-cover-image" onerror="this.style.display='none'">` : '';
+              return `<div class="book">
+          <div class="book-cover ${coverClass}">${coverImage}</div>
+          <div class="book-content">
+            <div class="book-title" title="${b.title}">${b.title}</div>
+            <div class="book-author" title="${b.author}">oleh ${b.author}</div>
+            <div class="book-info">${b.cat}</div>
+            <div class="book-stock">Stok: ${b.qty} | Dipinjam: ${b.loaned}</div>
+            <div style="margin-top: 4px;">${badge}</div>
+            <div class="book-actions">
+              <button class="btn" onclick="borrowFromList('${b.id}')">Pinjam</button>
+              <button class="btn flat" onclick="reserveBook('${b.id}')">Reservasi</button>
+            </div>
+          </div>
+        </div>`;
+            })
+            .join('') || '<div class="small">Tidak ada hasil.</div>';
+      }
+      function borrowFromList(id) {
+        $('#loanBookId').value = id;
+        toast('ID buku terisi di form peminjaman.');
+        document.querySelector('[data-target="loan"]').click();
+      }
+      [search, filterCat, filterAvail].forEach((el) => el.addEventListener('input', renderBooks));
+
+      // ====== PEMINJAMAN / PENGEMBALIAN ======
+      function findBook(id) {
+        return books.find((b) => b.id === id);
+      }
+      function findMember(id) {
+        return members.find((m) => m.id === id);
+      }
+
+      function addHistory(member, action, bookId) {
+        const entry = { ts: Date.now(), action, bookId };
+        member.history.unshift(entry);
+      }
+      function updateStats() {
+        const totalBooks = books.reduce((a, b) => a + b.qty, 0);
+        const totalLoans = books.reduce((a, b) => a + b.loaned, 0);
+        const availableBooks = books.filter((b) => b.qty - b.loaned > 0).length;
+        const overdueLoanCount = books.reduce((count, b) => {
+          if (!b._loanedBy) return count;
+          return (
+            count +
+            b._loanedBy.filter((mid) => {
+              const due = b._due?.[mid];
+              return due && Date.now() > due;
+            }).length
+          );
+        }, 0);
+        const totalFines = members.reduce((a, m) => a + (m.fine || 0), 0);
+        const activeFines = members.filter((m) => (m.fine || 0) > 0).length;
+
+        $('#statBooks').textContent = totalBooks;
+        $('#statLoans').textContent = totalLoans;
+        $('#statAvailableBooks').textContent = availableBooks;
+        $('#statMembers').textContent = members.length;
+        $('#statReservations').textContent = reservations.length;
+        $('#statOverdue').textContent = overdueLoanCount;
+        $('#statActiveFines').textContent = activeFines;
+        $('#statFines').textContent = currency(totalFines);
+        renderBar();
+      }
+      function renderMemberLoans() {
+        const id = session.memberId;
+        const container = $('#memberLoans');
+        if (!id) {
+          container.innerHTML = '<div class="small">Silakan login untuk melihat status peminjaman.</div>';
+          return;
+        }
+        const m = findMember(id);
+        const loans = books.filter((b) => b._loanedBy && b._loanedBy.includes(id));
+        container.innerHTML =
+          loans
+            .map((b) => {
+              return `<div class="book">
+          <div style="font-weight:700">${b.title}</div>
+          <div class="small">ID: ${b.id} • Tenggat: ${b._due?.[id] ? new Date(b._due[id]).toLocaleDateString('id-ID') : '-'}</div>
+          <div class="flex">
+            <button class="btn flat" onclick="renewLoan('${b.id}','${id}')">Perpanjang</button>
+            <button class="btn danger" onclick="returnLoan('${b.id}','${id}')">Kembalikan</button>
+          </div>
+        </div>`;
+            })
+            .join('') || '<div class="small">Tidak ada buku dipinjam.</div>';
+      }
+      function calcFine(dueTs) {
+        const dayMs = 24 * 60 * 60 * 1000;
+        const delayedDays = Math.max(0, Math.floor((Date.now() - dueTs) / dayMs));
+        return delayedDays * 1000; // Rp 1.000/hari
+      }
+
+      function borrow(bookId, memberId) {
+        const b = findBook(bookId);
+        const m = findMember(memberId);
+        if (!b) return toast('Buku tidak ditemukan.');
+        if (!m) return toast('Anggota tidak ditemukan.');
+        if (!availability(b)) return toast('Stok habis. Gunakan reservasi.');
+        b.loaned += 1;
+        b._loanedBy = b._loanedBy || [];
+        b._loanedBy.push(m.id);
+        b._due = b._due || {};
+        const due = Date.now() + 7 * 24 * 60 * 60 * 1000; // 7 hari
+        b._due[m.id] = due;
+        addHistory(m, 'pinjam', bookId);
+        store.save('books', books);
+        store.save('members', members);
+        renderBooks();
+        renderMemberLoans();
+        updateStats();
+        toast('Peminjaman berhasil dicatat!');
+      }
+
+      function reserveBook(bookId) {
+        const memberId = session.memberId;
+        if (!memberId) return toast('Harap login untuk reservasi.');
+        const b = findBook(bookId);
+        if (!b) return toast('Buku tidak ditemukan.');
+        reservations.push({ bookId, memberId, ts: Date.now() });
+        store.save('reservations', reservations);
+        updateStats();
+        toast('Reservasi dicatat. Anda akan diprioritaskan saat buku tersedia.');
+      }
+
+      function returnLoan(bookId, memberId) {
+        const b = findBook(bookId);
+        const m = findMember(memberId);
+        if (!b || !m) return toast('Data tidak valid.');
+        const idx = (b._loanedBy || []).indexOf(memberId);
+        if (idx < 0) return toast('Buku ini tidak sedang dipinjam anggota tersebut.');
+        const fine = calcFine(b._due?.[memberId] ?? Date.now());
+        m.fine = (m.fine || 0) + fine;
+        b.loaned = Math.max(0, b.loaned - 1);
+        b._loanedBy.splice(idx, 1);
+        delete b._due[memberId];
+        addHistory(m, 'kembali', bookId);
+        store.save('books', books);
+        store.save('members', members);
+        renderBooks();
+        renderMemberLoans();
+        updateStats();
+        toast('Pengembalian berhasil dicatat!');
+      }
+
+      function renewLoan(bookId, memberId) {
+        const b = findBook(bookId);
+        const m = findMember(memberId);
+        if (!b || !m) return toast('Data tidak valid.');
+        const hasRes = reservations.some((r) => r.bookId === bookId && r.memberId !== memberId);
+        if (hasRes) return toast('Tidak dapat diperpanjang karena ada reservasi oleh anggota lain.');
+        b._due[memberId] = (b._due?.[memberId] ?? Date.now()) + 7 * 24 * 60 * 60 * 1000;
+        addHistory(m, 'perpanjang', bookId);
+        store.save('books', books);
+        store.save('members', members);
+        renderMemberLoans();
+        updateStats();
+        toast('Perpanjangan masa pinjam berhasil!');
+      }
+
+      // Form buttons
+      $('#btnBorrow').addEventListener('click', () => borrow($('#loanBookId').value.trim(), $('#loanMemberId').value.trim()));
+      $('#btnReserve').addEventListener('click', () => {
+        const id = $('#loanBookId').value.trim();
+        if (!id) {
+          const input = prompt('Masukkan ID Buku untuk reservasi');
+          if (input) reserveBook(input);
+        } else reserveBook(id);
+      });
+      $('#btnReturn').addEventListener('click', () => returnLoan($('#returnBookId').value.trim(), $('#returnMemberId').value.trim()));
+      $('#btnRenew').addEventListener('click', () => renewLoan($('#returnBookId').value.trim(), $('#returnMemberId').value.trim()));
+
+      // Denda preview
+      function updateFinePreview() {
+        const b = findBook($('#returnBookId').value.trim());
+        const mid = $('#returnMemberId').value.trim();
+        if (!b || !mid) {
+          $('#finePreview').textContent = 'Rp 0';
+          return;
+        }
+        const due = b._due?.[mid];
+        const f = due ? calcFine(due) : 0;
+        $('#finePreview').textContent = currency(f);
+      }
+      ['input', 'change'].forEach((ev) => {
+        $('#returnBookId').addEventListener(ev, updateFinePreview);
+        $('#returnMemberId').addEventListener(ev, updateFinePreview);
+      });
+
+      // ====== LOGIN ANGGOTA ======
+      function refreshProfile() {
+        if (!session.memberId) {
+          $('#loginStatus').textContent = 'Belum login';
+          $('#profileName').textContent = '-';
+          $('#profileId').textContent = '-';
+          $('#profileFine').textContent = 'Rp 0';
+          $('#historyList').innerHTML = '';
+          renderMemberLoans();
+          return;
+        }
+        const m = findMember(session.memberId);
+        $('#loginStatus').textContent = `Login sebagai ${m.name}`;
+        $('#profileName').textContent = m.name;
+        $('#profileId').textContent = m.id;
+        $('#profileFine').textContent = currency(m.fine || 0);
+        $('#historyList').innerHTML =
+          (m.history || [])
+            .slice(0, 10)
+            .map((h) => {
+              const d = new Date(h.ts).toLocaleString('id-ID');
+              return `<div class="small">[${d}] ${h.action.toUpperCase()} • Buku: ${h.bookId}</div>`;
+            })
+            .join('') || '<div class="small">Belum ada riwayat.</div>';
+        renderMemberLoans();
+      }
+      $('#btnLogin').addEventListener('click', () => {
+        const id = $('#loginId').value.trim();
+        const pass = $('#loginPass').value.trim();
+        const m = findMember(id);
+        if (!m || m.pass !== pass) return toast('Login gagal. Periksa ID/kata sandi.');
+        session.memberId = id;
+        store.save('session', session);
+        refreshProfile();
+        toast('Login anggota berhasil.');
+      });
+      $('#btnLogout').addEventListener('click', () => {
+        session.memberId = null;
+        store.save('session', session);
+        refreshProfile();
+        toast('Logout anggota berhasil.');
+      });
+      $('#btnRegister').addEventListener('click', () => {
+        const name = $('#regName').value.trim();
+        const email = $('#regEmail').value.trim();
+        const pass = $('#regPass').value.trim();
+        const acad = $('#regAcademicId').value.trim();
+        if (!name || !email || pass.length < 6) return toast('Isi nama, email, dan sandi minimal 6 karakter.');
+        const id = 'M-' + (1000 + members.length + 1);
+        members.push({ id, name, email, pass, academicId: acad || null, fine: 0, history: [] });
+        store.save('members', members);
+        toast(`Registrasi berhasil. ID Anda: ${id}`);
+        $('#loginId').value = id;
+        $('#loginPass').value = pass;
+        updateStats();
+      });
+
+      // ====== LOGIN ADMIN / PUSTAKAWAN ======
+      function refreshAdminBadge() {
+        $('#adminAccess').textContent = session.isAdmin ? `Terbuka (${session.adminUser})` : 'Tertutup';
+        // disable inventory tab appearance only; functional block is in nav click
+        const invBtn = document.querySelector('[data-target="inventory"]');
+        if (session.isAdmin) {
+          invBtn.classList.add('active-access');
+          invBtn.style.borderColor = 'rgba(34,197,94,0.7)';
+        } else {
+          invBtn.style.borderColor = 'rgba(255,255,255,0.1)';
+        }
+        renderInventory(); // to toggle action buttons
+      }
+      $('#btnAdmLogin').addEventListener('click', () => {
+        const u = $('#admUser').value.trim();
+        const p = $('#admPass').value.trim();
+        const a = admins.find((x) => x.user === u && x.pass === p);
+        if (!a) return toast('Login admin gagal. Periksa username/kata sandi.');
+        session.isAdmin = true;
+        session.adminUser = u;
+        store.save('session', session);
+        refreshAdminBadge();
+        toast('Login admin berhasil. Akses Inventaris dibuka.');
+      });
+      $('#btnAdmLogout').addEventListener('click', () => {
+        session.isAdmin = false;
+        session.adminUser = null;
+        store.save('session', session);
+        refreshAdminBadge();
+        toast('Logout admin berhasil. Akses Inventaris ditutup.');
+      });
+
+      // ====== INVENTARIS ======
+      function renderInventory() {
+        const admin = session.isAdmin;
+        $('#invList').innerHTML =
+          books
+            .map((b) => {
+              const free = b.qty - b.loaned;
+              const coverClass = b.cover ? 'has-image' : '';
+              const coverImage = b.cover ? `<img src="${b.cover}" alt="${b.title}" class="book-cover-image" onerror="this.style.display='none'">` : '';
+              const controls = admin
+                ? `
+          <div class="flex" style="gap: 6px;">
+            <button class="btn" onclick="adjustQty('${b.id}', 1)" style="flex: 1; font-size: 11px; padding: 5px;">+ Tambah</button>
+            <button class="btn danger" onclick="adjustQty('${b.id}', -1)" style="flex: 1; font-size: 11px; padding: 5px;">- Kurangi</button>
+            <button class="btn flat" onclick="editCover('${b.id}')" style="flex: 1; font-size: 11px; padding: 5px;">Cover</button>
+            <button class="btn flat" onclick="removeBook('${b.id}')" style="flex: 1; font-size: 11px; padding: 5px;">Hapus</button>
+          </div>`
+                : `<div class="small">Login admin untuk mengelola.</div>`;
+              return `<div class="book">
+          <div class="book-cover ${coverClass}">${coverImage}</div>
+          <div class="book-content">
+            <div class="book-title" title="${b.title}">${b.title}</div>
+            <div class="book-author" title="${b.author}">oleh ${b.author}</div>
+            <div class="book-info">${b.cat}</div>
+            <div class="book-stock">Stok: ${b.qty} | Dipinjam: ${b.loaned} | Sisa: ${free}</div>
+            <div style="margin-top: 4px;"><span class="badge ${free > 0 ? 'ok' : 'out'}">${free > 0 ? 'Tersedia' : 'Penuh'}</span></div>
+            ${controls}
+          </div>
+        </div>`;
+            })
+            .join('') || '<div class="small">Belum ada koleksi.</div>';
+        // disable add form if not admin
+        ['invTitle', 'invAuthor', 'invCat', 'invQty', 'btnAddBook'].forEach((id) => {
+          const el = $('#' + id);
+          if (!el) return;
+          el.disabled = !admin;
+          el.style.opacity = admin ? '1' : '0.7';
+        });
+      }
+      function addBook() {
+        if (!session.isAdmin) return toast('Hanya admin yang bisa menambah koleksi.');
+        const title = $('#invTitle').value.trim();
+        const author = $('#invAuthor').value.trim();
+        const cat = $('#invCat').value.trim();
+        const qty = parseInt($('#invQty').value) || 1;
+        if (!title || !author || !cat || qty < 1) return toast('Lengkapi data koleksi.');
+        const id = 'BK-' + String(books.length + 1).padStart(4, '0');
+        books.push({ id, title, author, cat, qty, loaned: 0, cover: '' });
+        store.save('books', books);
+        renderBooks();
+        renderInventory();
+        refreshCategories();
+        updateStats();
+        toast(`Koleksi ditambahkan: ${title} (${id})`);
+        $('#invTitle').value = '';
+        $('#invAuthor').value = '';
+        $('#invCat').value = '';
+        $('#invQty').value = '1';
+        toast('Data koleksi berhasil ditambahkan!');
+      }
+
+      function adjustQty(id, delta) {
+        if (!session.isAdmin) return toast('Hanya admin yang bisa mengubah stok.');
+        const b = findBook(id);
+        if (!b) return;
+        const newQty = b.qty + delta;
+        if (newQty < b.loaned) return toast('Tidak bisa kurang dari jumlah yang sedang dipinjam.');
+        b.qty = Math.max(0, newQty);
+        store.save('books', books);
+        renderBooks();
+        renderInventory();
+        updateStats();
+        toast(delta > 0 ? `Menambah stok ${b.title}.` : `Mengurangi stok ${b.title}.`);
+        toast('Stok koleksi berhasil diperbarui!');
+      }
+
+      function removeBook(id) {
+        if (!session.isAdmin) return toast('Hanya admin yang bisa menghapus koleksi.');
+        const b = findBook(id);
+        if (!b) return;
+        if (b.loaned > 0) return toast('Tidak bisa menghapus karena ada yang meminjam.');
+        books = books.filter((x) => x.id !== id);
+        store.save('books', books);
+        renderBooks();
+        renderInventory();
+        refreshCategories();
+        updateStats();
+        toast(`Koleksi "${b.title}" dihapus.`);
+      }
+
+      function editCover(id) {
+        const b = findBook(id);
+        if (!b) return;
+        const imageUrl = prompt('Masukkan URL gambar cover (PNG/JPG):\nContoh: https://example.com/book.jpg\n\nBiarkan kosong untuk menghapus gambar:', b.cover || '');
+        if (imageUrl === null) return; // User cancelled
+        b.cover = imageUrl.trim();
+        store.save('books', books);
+        renderInventory();
+        renderBooks();
+        toast(imageUrl ? 'Cover buku diperbarui!' : 'Cover buku dihapus!');
+      }
+
+      $('#btnAddBook').addEventListener('click', addBook);
+      // expose for inline handlers
+      window.adjustQty = adjustQty;
+      window.removeBook = removeBook;
+      window.editCover = editCover;
+
+      // ====== E-RESOURCES ======
+      function findEres(id) {
+        return eres.find((e) => e.id === id);
+      }
+
+      function renderEres() {
+        const searchQuery = ($('#eresSearch')?.value || '').toLowerCase();
+        const filterType = $('#eresFilter')?.value || '';
+
+        const filtered = eres.filter((e) => {
+          const matchesSearch = [e.title, e.category, e.provider, e.type, e.desc].join(' ').toLowerCase().includes(searchQuery);
+          const matchesType = !filterType || e.type === filterType;
+          return matchesSearch && matchesType;
+        });
+
+        $('#eresList').innerHTML =
+          filtered
+            .map((e) => {
+              const typeColors = {
+                Jurnal: 'rgba(59, 130, 246, 0.15)',
+                'E-Book': 'rgba(34, 197, 94, 0.15)',
+                Database: 'rgba(168, 85, 247, 0.15)',
+                Majalah: 'rgba(248, 113, 113, 0.15)',
+                Video: 'rgba(251, 191, 36, 0.15)',
+                Podcast: 'rgba(236, 72, 153, 0.15)',
+              };
+              const typeBorders = {
+                Jurnal: 'rgba(59, 130, 246, 0.3)',
+                'E-Book': 'rgba(34, 197, 94, 0.3)',
+                Database: 'rgba(168, 85, 247, 0.3)',
+                Majalah: 'rgba(248, 113, 113, 0.3)',
+                Video: 'rgba(251, 191, 36, 0.3)',
+                Podcast: 'rgba(236, 72, 153, 0.3)',
+              };
+              const bgColor = typeColors[e.type] || 'rgba(96, 165, 250, 0.15)';
+              const borderColor = typeBorders[e.type] || 'rgba(96, 165, 250, 0.3)';
+              const availableLink = e.link
+                ? `<a href="${e.link}" class="btn info" target="_blank" style="flex: 1; padding: 8px 10px; font-size: 12px; text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center;">🔗 Akses</a>`
+                : `<button class="btn" disabled style="flex: 1; padding: 8px 10px; font-size: 12px; opacity: 0.5;">🔗 -</button>`;
+
+              return `<div class="book">
+          <div class="book-cover" style="background: ${bgColor}; border: 1px solid ${borderColor}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+            <div style="font-size: 56px;">${e.icon}</div>
+            <div style="font-size: 11px; font-weight: 600; color: #60a5fa; text-align: center;">${e.type}</div>
+          </div>
+          <div class="book-content">
+            <div class="book-title" title="${e.title}">${e.title}</div>
+            <div class="book-author" title="${e.category}" style="color: #a5b4fc;">📂 ${e.category}</div>
+            <div class="book-author" title="${e.provider}">🏢 ${e.provider}</div>
+            <div class="book-info" style="margin-top: 6px; line-height: 1.4; color: rgba(235, 235, 238, 0.8);">${e.desc}</div>
+            <div class="book-stock" style="margin-top: 4px; font-size: 11px;">Stok: ${e.qty} | Diakses: ${e.accessed}</div>
+            <div style="margin-top: 4px;">
+              <div style="margin-top: auto; display: flex; gap: 6px; padding-top: 8px;">
+                ${availableLink}
+                <button class="btn flat" style="flex: 1; padding: 8px 10px; font-size: 12px;" onclick="alert('Ditambahkan ke bookmark')">⭐ Bookmark</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+            })
+            .join('') || '<div class="small empty-state">Tidak ada sumber daya yang sesuai dengan pencarian Anda.</div>';
+      }
+
+      // E-Resources event listeners
+      const eresSearch = $('#eresSearch');
+      const eresFilter = $('#eresFilter');
+      if (eresSearch) eresSearch.addEventListener('input', renderEres);
+      if (eresFilter) eresFilter.addEventListener('change', renderEres);
+
+      // ====== NEWS & EVENTS ======
+      function renderNews() {
+        // News (with admin edit control)
+        $('#newsList').innerHTML = (news || [])
+          .map((n, idx) => {
+            const editorLine = n.editor ? `<div class="small">Diubah oleh: ${n.editor}</div>` : '';
+            const editBtn = session.isAdmin ? `<button class="tab" style="margin-left:8px;padding:6px 8px;font-size:12px" onclick="editNews(${idx})">✏️ Edit</button>` : '';
+            return `
+        <div class="book">
+          <div style="display:flex;align-items:center;gap:8px"><div style="font-weight:700">${n.title}</div>${editBtn}</div>
+          <div class="small">${new Date(n.date).toLocaleDateString('id-ID')}</div>
+          ${editorLine}
+          <div>${n.text}</div>
+        </div>
+      `;
+          })
+          .join('');
+
+        // Events unchanged
+        $('#eventList').innerHTML = (events || [])
+          .map(
+            (e) => `
+        <div class="book"><div style="font-weight:700">${e.title}</div>
+        <div class="small">${new Date(e.date).toLocaleDateString('id-ID')} • ${e.time} • ${e.place}</div>
+        <div>${e.text}</div></div>
+      `
+          )
+          .join('');
+      }
+
+      function editNews(index) {
+        if (!session.isAdmin) return toast('Hanya pustakawan yang bisa mengedit pengumuman.');
+        const n = news[index];
+        if (!n) return toast('Berita tidak ditemukan.');
+        const newTitle = prompt('Edit judul:', n.title);
+        if (newTitle === null) return; // cancelled
+        const newText = prompt('Edit isi berita:', n.text);
+        if (newText === null) return; // cancelled
+        n.title = newTitle.trim() || n.title;
+        n.text = newText.trim() || n.text;
+        n.date = new Date().toISOString();
+        n.editor = session.adminUser || 'Pustakawan';
+        store.save('news', news);
+        renderNews();
+        toast('Berita berhasil diperbarui oleh ' + (n.editor || 'pustakawan'));
+      }
+
+      // expose for inline handlers
+      window.editNews = editNews;
+
+      // ====== FORMULIR ======
+      $('#btnReq').addEventListener('click', () => {
+        const t = $('#reqTitle').value.trim();
+        const r = $('#reqReason').value.trim();
+        if (!t || !r) return toast('Lengkapi judul dan alasan.');
+        toast('Permintaan buku dikirim. Terima kasih!');
+        $('#reqTitle').value = '';
+        $('#reqReason').value = '';
+      });
+      $('#btnSug').addEventListener('click', () => {
+        const s = $('#sugText').value.trim();
+        if (!s) return toast('Tuliskan saran Anda.');
+        toast('Saran koleksi diterima. Terima kasih!');
+        $('#sugText').value = '';
+      });
+      $('#btnExt').addEventListener('click', () => {
+        const bid = $('#extBookId').value.trim();
+        const mid = $('#extMemberId').value.trim();
+        renewLoan(bid, mid);
+      });
+
+      // ====== STATISTIK BAR CHART ======
+      function renderBar() {
+        const chartType = $('#chartType')?.value || 'category';
+
+        if (chartType === 'category') {
+          const byCat = {};
+          books.forEach((b) => {
+            byCat[b.cat] = (byCat[b.cat] || 0) + b.qty;
+          });
+          const pairs = Object.entries(byCat)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 8);
+          const max = Math.max(1, ...pairs.map((p) => p[1]));
+          $('#barChart').innerHTML =
+            pairs
+              .map(([cat, val]) => {
+                const h = Math.round((val / max) * 100);
+                return `<div style="text-align:center">
+            <div class="bar" style="height:${h}px"></div>
+            <div class="small">${cat}</div>
+          </div>`;
+              })
+              .join('') || '<div class="small">Belum ada data.</div>';
+        } else if (chartType === 'status') {
+          const available = books.filter((b) => b.qty - b.loaned > 0).length;
+          const loaned = books.filter((b) => b.qty - b.loaned <= 0).length;
+          const maxBooks = Math.max(1, Math.max(available, loaned));
+          $('#barChart').innerHTML = `
+            <div style="text-align:center">
+              <div class="bar" style="height:${Math.round((available / maxBooks) * 100)}px; background: linear-gradient(180deg, #22c55e, #16a34a);"></div>
+              <div class="small">Tersedia</div>
+              <div style="font-weight:700">${available}</div>
+            </div>
+            <div style="text-align:center">
+              <div class="bar" style="height:${Math.round((loaned / maxBooks) * 100)}px; background: linear-gradient(180deg, #ef4444, #b91c1c);"></div>
+              <div class="small">Penuh</div>
+              <div style="font-weight:700">${loaned}</div>
+            </div>
+          `;
+        } else if (chartType === 'loan-activity') {
+          const memberBorrows = {};
+          books.forEach((b) => {
+            if (b._loanedBy) {
+              b._loanedBy.forEach((mid) => {
+                const m = findMember(mid);
+                if (m) memberBorrows[m.name] = (memberBorrows[m.name] || 0) + 1;
+              });
+            }
+          });
+          const pairs = Object.entries(memberBorrows)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 8);
+          const max = Math.max(1, ...pairs.map((p) => p[1]));
+          $('#barChart').innerHTML =
+            pairs
+              .map(([name, val]) => {
+                const h = Math.round((val / max) * 100);
+                return `<div style="text-align:center">
+            <div class="bar" style="height:${h}px"></div>
+            <div class="small" style="font-size:10px;">${name.split(' ')[0]}</div>
+            <div style="font-weight:700; font-size:12px;">${val}</div>
+          </div>`;
+              })
+              .join('') || '<div class="small">Belum ada peminjaman.</div>';
+        }
+      }
+
+      // ====== CHAT TANYA PUSTAKAWAN (BOT DEMO) ======
+      // Fungsi lama chatResp tetap ada
+      function chatResp(text) {
+        const t = text.toLowerCase();
+        if (t.includes('jam') || t.includes('buka')) return 'Jam buka: Senin–Jumat 08:00–17:00.';
+        if (t.includes('denda')) return 'Denda Rp 1.000 per hari keterlambatan.';
+        if (t.includes('perpanjang')) return 'Perpanjangan 7 hari jika tidak ada reservasi.';
+        if (t.includes('pinjam')) return 'Anda bisa pinjam lewat menu Peminjaman atau tombol Pinjam di katalog.';
+        if (t.includes('alamat') || t.includes('lokasi')) return 'Kami berada di  Jl. Raya Tengah Kelurahan Gedong, Pasar Rebo, Jakarta Timur.';
+        if (t.includes('telp') || t.includes('telepon') || t.includes('kontak')) return 'Hubungi kami di : (021) 7818718.';
+        if (t.includes('siapa pacar daffa') || t.includes('pacar')) return 'Pacar Daffa Hanyalah Nurul Khotymah.';
+        if (t.includes('siapa dosen pwd') || t.includes('Dosen')) return 'Dosen Pemrograman Web Dasar Kelas R5G adalah Bpk. Lukman M.Kom.';
+        return 'Pertanyaan Anda akan kami tindak lanjuti. Terima kasih.';
+      }
+      function chatAdd(sender, text, senderDisplayName) {
+        const box = $('#chatbox');
+        const div = document.createElement('div');
+        div.className = 'msg ' + (sender === 'me' ? 'me-msg' : 'bot-msg');
+
+        // Add sender name
+        const senderName = document.createElement('div');
+        senderName.className = 'msg-sender';
+        senderName.textContent = senderDisplayName || (sender === 'me' ? 'You' : 'Librarian');
+        div.appendChild(senderName);
+
+        // Add message bubble
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble ' + (sender === 'me' ? 'me' : 'bot');
+        bubble.textContent = text;
+        div.appendChild(bubble);
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      $('#btnChat').addEventListener('click', () => {
+        const val = $('#chatInput').value.trim();
+        if (!val) return;
+
+        // Get logged-in member's name
+        const memberId = session.memberId;
+        const member = memberId ? findMember(memberId) : null;
+        const senderName = member ? member.name : 'Guest';
+
+        chatAdd('me', val, senderName);
+        setTimeout(() => chatAdd('bot', chatResp(val), 'Librarian'), 600);
+        $('#chatInput').value = '';
+      });
+
+      // ====== INIT ======
+      function init() {
+        refreshCategories();
+        renderBooks();
+        renderInventory();
+        renderEres();
+        renderNews();
+        refreshProfile();
+        updateStats();
+        updateFinePreview();
+        refreshAdminBadge();
+        // Add chart type change handler
+        const chartTypeSelect = $('#chartType');
+        if (chartTypeSelect) {
+          chartTypeSelect.addEventListener('change', renderBar);
+        }
+      }
+      init();
+
+      // Expose some functions for inline handlers used in DOM
+      window.borrowFromList = borrowFromList;
+      window.reserveBook = reserveBook;
+      window.renewLoan = renewLoan;
+      window.returnLoan = returnLoan;
+    </script>
+  </body>
+</html>
